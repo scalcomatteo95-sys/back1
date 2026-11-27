@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Back 1">
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1a" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" id="icon" href="">
+<title>Back 1</title>
+<style>
+:root{--bg:#f5f4ef;--card:#fff;--tx:#1f1f1d;--tx2:#6b6a65;--bd:rgba(0,0,0,.1);--acc:#1a6bd1;--accbg:#e6f0fb;--warn:#9a5b00;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1a;--card:#262624;--tx:#ececea;--tx2:#a3a29c;--bd:rgba(255,255,255,.12);--acc:#7fb0f0;--accbg:#1d3350;--warn:#e9b45a;--err:#f28b82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 24px);-webkit-text-size-adjust:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ttl{font-size:22px;font-weight:600}
+.sm{font-size:13px}.muted{color:var(--tx2)}
+button,.btn{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;color:var(--acc);font-weight:500;white-space:nowrap}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.fld{flex:1;min-width:130px}
+.lbl{font-size:13px;color:var(--tx2);margin-bottom:6px}
+#q{width:100%;font-size:22px;font-weight:600;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);min-height:48px}
+.seg{display:flex;gap:6px}.seg button{flex:1;font-size:20px;font-weight:600;min-height:48px;padding:0}
+.seg button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.tl{float:right;font-size:18px;font-weight:600;color:var(--tx)}
+.slider{display:flex;align-items:center;gap:10px}
+.slider button{width:48px;min-height:48px;font-size:22px;padding:0}
+input[type=range]{flex:1;height:40px;accent-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.card.main{border:2px solid var(--acc)}
+.card .l{font-size:12px;color:var(--tx2)}
+.card .v{font-size:28px;font-weight:600;margin:2px 0;font-variant-numeric:tabular-nums}
+.card.main .v{color:var(--acc)}
+.card .s{font-size:12px;color:var(--tx2);line-height:1.35}
+.warn{font-size:14px;color:var(--warn);margin:6px 2px}
+.err{color:var(--err)}
+.stat{font-size:15px;line-height:1.7}
+details summary{font-weight:500;cursor:pointer}
+.det{font-size:13px;color:var(--tx2);line-height:1.6;margin-top:8px;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><div class="ttl">Back 1</div><div id="fn" class="sm muted">Nessun file caricato</div></div>
+  <label class="btn">Carica CSV<input type="file" id="file" accept=".csv,text/csv,text/plain" hidden></label>
+</div>
+
+<div class="box">
+  <div class="row">
+    <div class="fld"><div class="lbl">Quota del 1 al 0′</div><input id="q" inputmode="decimal" autocomplete="off" placeholder="1,50"><div id="qerr" class="err sm"></div></div>
+    <div class="fld"><div class="lbl">Punteggio</div><div class="seg"><button data-s="1">1</button><button data-s="X" class="on">X</button><button data-s="2">2</button></div></div>
+  </div>
+  <div class="lbl" style="margin-top:14px">Minuto <span id="tl" class="tl">30′</span></div>
+  <div class="slider"><button id="mm" aria-label="Minuto precedente">−</button><input type="range" id="t" min="0" max="90" step="1" value="30"><button id="mp" aria-label="Minuto successivo">+</button></div>
+</div>
+
+<div class="grid">
+  <div class="card"><div class="l">Quota minima di ingresso</div><div class="v" id="c1">—</div><div class="s" id="c1s"></div></div>
+  <div class="card"><div class="l">Quota live tipica</div><div class="v" id="c2">—</div><div class="s" id="c2s"></div></div>
+  <div class="card main"><div class="l">Quota consigliata</div><div class="v" id="c3">—</div><div class="s" id="c3s"></div></div>
+  <div class="card"><div class="l">Quota massima bancata</div><div class="v" id="c4">—</div><div class="s" id="c4s"></div></div>
+</div>
+<div id="avv"></div>
+<div id="stat" class="box stat">Carica il file CSV con il pulsante in alto per iniziare.</div>
+<details class="box"><summary>Dettagli campione</summary><div id="det" class="det"></div></details>
+
+<script>
+const FINE=90,STAKE=50,MIN_CAMPIONE=50,ROI_MIN=0.02,MARGINE=0.01,EPS=1e-9;
+const RE_MIN=/^(\d+)(?:\+\d*)?\s*['′’]/,RE_PUNT=/(\d+)\s*-\s*(\d+)/,RE_ODD=/\(([^)]*)\)/;
+const NOMI={45:'parziale HT',60:'diff_60',75:'diff_75',85:'diff_85',90:'risultato finale'};
+const COLS=["data","campionato","casa","ospite","quota_1","fascia","esito","ht_casa","ht_ospite","ft_casa","ft_ospite","min_primo_gol","primo_gol","diff_45","diff_60","diff_75","diff_85","profitto_eur","eventi_gol"];
+const $=id=>document.getElementById(id);
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function num(s){s=(s||'').trim().replace(',','.');if(!s)return null;const v=Number(s);return isFinite(v)?v:null;}
+function segno(h,a){return h>a?'1':(h<a?'2':'X');}
+
+function leggiCsv(testo){
+  let righe=testo.replace(/^\uFEFF/,'').split(/\r?\n/).filter(r=>r.trim());
+  if(!righe.length)return[];
+  let cols=COLS;const prima=righe[0].split(';');
+  if(prima[0].trim().toLowerCase()==='data'){cols=prima.map(c=>c.trim().toLowerCase());righe=righe.slice(1);}
+  const n=cols.length;
+  return righe.map(r=>{let f=r.split(';');if(f.length>n)f=f.slice(0,n-1).concat([f.slice(n-1).join(';')]);
+    const d={};cols.forEach((c,i)=>d[c]=i<f.length?f[i]:'');
+    return{q:num(d.quota_1),esito:(d.esito||'').trim().toUpperCase(),htc:num(d.ht_casa),hto:num(d.ht_ospite),ftc:num(d.ft_casa),fto:num(d.ft_ospite),mpg:num(d.min_primo_gol),d45:num(d.diff_45),d60:num(d.diff_60),d75:num(d.diff_75),d85:num(d.diff_85),ev:d.eventi_gol||'',label:`${d.data||''} ${d.casa||''} – ${d.ospite||''}`};});
+}
+
+function analizzaEventi(s){
+  if(!s||s.toLowerCase().includes('nessun gol'))return[];
+  const out=[];
+  for(let p of s.split('|')){p=p.trim();if(!p)continue;
+    const m=p.match(RE_MIN);
+    if(!m){if(!out.length||out[out.length-1].k!=='buco')out.push({k:'buco'});continue;}
+    const resto=p.slice(m[0].length);
+    const sm=resto.split('(')[0].match(RE_PUNT);
+    const om=resto.match(RE_ODD);
+    const odd=(om&&!om[1].includes('*'))?num(om[1]):null;
+    out.push({k:'gol',m:Math.min(parseInt(m[1]),FINE),d:sm?parseInt(sm[1])-parseInt(sm[2]):null,odd});}
+  return out;
+}
+
+function ancore(r){
+  const a={};
+  if(r.htc!=null&&r.hto!=null)a[45]=Math.round(r.htc-r.hto);else if(r.d45!=null)a[45]=Math.round(r.d45);
+  if(r.d60!=null)a[60]=Math.round(r.d60);if(r.d75!=null)a[75]=Math.round(r.d75);if(r.d85!=null)a[85]=Math.round(r.d85);
+  a[90]=Math.round(r.ftc-r.fto);return a;
+}
+
+function percorsi(gol,anc,liberi,lLib,t){
+  const cps=gol.map((g,i)=>[g.m,0,i,'gol',g.d]);
+  for(const k of Object.keys(anc))cps.push([+k,1,0,'anc',anc[k]]);
+  if(t!=null)cps.push([t,2,0,'q',null]);
+  cps.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
+  const add=(mp,d,u,dq)=>mp.set(d+'|'+u+'|'+dq,[d,u,dq]);
+  let st=new Map();add(st,0,0,null);let visti=0;
+  for(const [mi,,,tipo,val] of cps){
+    if(liberi&&visti===gol.length&&mi>=lLib){const nu=new Map();for(const [d,u,dq] of st.values())for(let j=0;j<=liberi-u;j++)for(let x=-j;x<=j;x+=2)add(nu,d+x,u+j,dq);st=nu;}
+    if(tipo==='gol'){visti++;const nu=new Map();for(const [d,u,dq] of st.values()){const c=val==null?[d-1,d+1]:[val];for(const nd of c)if(Math.abs(nd-d)===1)add(nu,nd,u,dq);}st=nu;}
+    else if(tipo==='anc'){const nu=new Map();for(const [k,v] of st)if(v[0]===val)nu.set(k,v);st=nu;}
+    else{const nu=new Map();for(const [d,u] of st.values())add(nu,d,u,d);st=nu;}
+    if(!st.size)return new Set();}
+  const res=new Set();for(const [d,u,dq] of st.values())if(u===liberi)res.add(dq);return res;
+}
+
+function preparaRiga(r){
+  r.stati=new Array(FINE+1).fill(null);r.nota='';r.escluso=false;r.obs=[];
+  if(!(r.esito==='W'||r.esito==='L')||r.q==null)return;
+  if(r.ftc==null||r.fto==null){r.nota='risultato finale mancante';return;}
+  const contr=[],G=Math.round(r.ftc+r.fto);
+  if((r.esito==='W')!==(r.ftc>r.fto))contr.push(`esito ${r.esito} ma risultato ${r.ftc}-${r.fto}`);
+  if(r.htc!=null&&r.hto!=null&&r.d45!=null&&Math.round(r.htc-r.hto)!==Math.round(r.d45))contr.push('diff_45 diverso dal parziale HT');
+  if(r.htc!=null&&r.hto!=null&&(r.htc>r.ftc||r.hto>r.fto))contr.push('parziale HT maggiore del risultato finale');
+  const anc=ancore(r),items=analizzaEventi(r.ev),gol=items.filter(i=>i.k==='gol');
+  let ultimo=-1;items.forEach((it,i)=>{if(it.k==='gol')ultimo=i;});
+  const buco=items.some(i=>i.k==='buco'),bucoMezzo=items.some((it,i)=>it.k==='buco'&&i<ultimo);
+  const liberi=G-gol.length;
+  const mpg=r.mpg==null?null:Math.min(Math.round(r.mpg),FINE);
+  if(G>0&&mpg==null)contr.push('min_primo_gol vuoto ma ci sono gol');
+  if(G===0&&mpg!=null)contr.push('min_primo_gol pieno ma nessun gol');
+  if(gol.length&&mpg!=null&&Math.min(...gol.map(g=>g.m))!==mpg)contr.push('min_primo_gol diverso dal primo gol in eventi_gol');
+  if(liberi<0)contr.push('eventi_gol ha più gol del risultato finale');
+  else if(liberi>0&&!buco)contr.push(`in eventi_gol mancano ${liberi} gol`);
+  const lLib=gol.length?Math.max(...gol.map(g=>g.m)):(mpg||0);
+  let usa=null;
+  if(!contr.length){
+    if(liberi>0&&bucoMezzo)r.nota='eventi_gol interrotto a metà partita';
+    else if(percorsi(gol,anc,liberi,lLib).size)usa=anc;
+    else if(!percorsi(gol,{90:anc[90]},liberi,lLib).size)contr.push('eventi_gol non porta al risultato finale');
+    else{const bad=Object.keys(anc).map(Number).filter(m=>m!==90&&!percorsi(gol,{[m]:anc[m],90:anc[90]},liberi,lLib).size).map(m=>`${NOMI[m]} (${anc[m]>0?'+':''}${anc[m]})`);
+      contr.push(bad.length?'non torna con eventi_gol: '+bad.join(', '):'le colonne diff non tornano fra loro');}}
+  if(contr.length){r.escluso=true;r.nota=contr.join('; ');return;}
+  let prev=0,noto=true;
+  for(const it of items){if(it.k==='buco'){noto=false;continue;}
+    if(noto&&it.odd!=null)r.obs.push({m:it.m,s:segno(prev,0),odd:it.odd});
+    if(it.d!=null){prev=it.d;noto=true;}else noto=false;}
+  r.stati[0]='X';
+  for(let t=1;t<=FINE;t++){
+    if(anc[t]!==undefined)r.stati[t]=segno(anc[t],0);
+    else if(mpg!=null&&t<mpg)r.stati[t]='X';
+    else if(G===0)r.stati[t]='X';
+    else if(usa){const sg=new Set([...percorsi(gol,usa,liberi,lLib,t)].map(d=>segno(d,0)));if(sg.size===1)r.stati[t]=[...sg][0];}}
+}
+
+function finestra(rows,q){
+  const dati=rows.filter(r=>(r.esito==='W'||r.esito==='L')&&r.q!=null&&!r.escluso);
+  if(!dati.length)return{dati,w:null,S:[]};
+  const dist=dati.map(r=>Math.abs(r.q-q)).sort((a,b)=>a-b);
+  const w=Math.ceil(dist[Math.min(MIN_CAMPIONE,dist.length)-1]*100-1e-6)/100;
+  return{dati,w,S:dati.filter(r=>Math.abs(r.q-q)<=w+EPS)};
+}
+
+function calcola(F,q,t,s){
+  const{dati,w,S}=F;if(!dati.length)return null;
+  const w0=S.filter(r=>r.esito==='W').length,p0=w0/S.length,roi0=p0*q-1;
+  const sogliaLive=roi0>ROI_MIN+EPS?roi0+MARGINE:ROI_MIN;
+  const sub=[],nr=[];
+  for(const r of S){const st=r.stati[t];if(st==null)nr.push(r);else if(st===s)sub.push(r);}
+  const n=sub.length,vinte=sub.filter(r=>r.esito==='W').length,p=n?vinte/n:null;
+  const fin={'1':0,'X':0,'2':0};for(const r of sub)fin[segno(r.ftc,r.fto)]++;
+  const qIn=p?(1+ROI_MIN)/p:null,qLive=p?(1+sogliaLive)/p:null,tenere=n?p*q-1:null,lMax=(n&&t>0&&p>0&&p<1)?1/p:null;
+  return{S,w,w0,p0,roi0,sogliaLive,n,vinte,p,fin,nr,qIn,qLive,tenere,lMax,ntot:dati.length};
+}
+
+function mercato(S,t,s){
+  if(t===0)return null;
+  for(let k=5;k<=15;k+=5){const o=[];for(const r of S)for(const ob of r.obs)if(ob.s===s&&Math.abs(ob.m-t)<=k)o.push(ob.odd);
+    if(o.length>=5||k===15){o.sort((a,b)=>a-b);const med=o.length?(o.length%2?o[(o.length-1)/2]:(o[o.length/2-1]+o[o.length/2])/2):null;return{n:o.length,k,med,o};}}
+}
+
+const fq=x=>x==null?'—':x.toFixed(2).replace('.',',');
+const fr=x=>{if(x==null)return'—';const v=Math.round(x*1000)/10;return(v<0?'−':'+')+Math.abs(v).toFixed(1).replace('.',',')+'%';};
+const fe=x=>{if(x==null)return'—';const v=Math.round(x*100)/100;return(v<0?'−':'+')+Math.abs(v).toFixed(2).replace('.',',')+' €';};
+const fp=x=>(x*100).toFixed(1).replace('.',',')+'%';
+const pct=x=>Math.round(x*100)+'%';
+function etichetta(t){return t===0?'0′':t===45?'Fine 1° tempo (45′)':t===FINE?'Fine partita (90′)':t+'′';}
+
+let rows=[],nome='',punt='X',cache={q:null,F:null};
+
+function carica(testo,n,quando){
+  rows=leggiCsv(testo);rows.forEach(preparaRiga);nome=n;cache={q:null,F:null};
+  const wl=rows.filter(r=>(r.esito==='W'||r.esito==='L')&&r.q!=null);
+  const esc=wl.filter(r=>r.escluso).length;
+  $('fn').textContent=`${nome}${quando?' · caricato il '+quando:''} · ${wl.length-esc} partite usate · ${esc} escluse`;
+  render();
+}
+function getF(q){if(cache.q!==q)cache={q,F:finestra(rows,q)};return cache.F;}
+function card(id,v,s){$(id).textContent=v;$(id+'s').textContent=s;}
+
+function render(){
+  const t=+$('t').value;$('tl').textContent=etichetta(t);
+  if(!rows.length){['c1','c2','c3','c4'].forEach(c=>card(c,'—',''));$('stat').textContent='Carica il file CSV con il pulsante in alto per iniziare.';$('avv').innerHTML='';$('det').innerHTML='';return;}
+  const q=num($('q').value);
+  if(q==null||q<=1){$('qerr').textContent='Inserisci una quota maggiore di 1';return;}
+  $('qerr').textContent='';
+  let s=punt;const avv=[];
+  if(t===0&&s!=='X'){avv.push('Al minuto 0′ il punteggio è forzato a X.');s='X';}
+  const R=calcola(getF(q),q,t,s);
+  if(!R){$('stat').textContent='Nel file non ci sono partite utilizzabili con esito W o L.';return;}
+  const{n,p}=R,M=mercato(R.S,t,s),Mok=M&&M.n>=3;
+
+  if(n===0)card('c1','—','nessuna partita simile in questo stato');
+  else if(p===0)card('c1','nessuna','mai vinta in questo stato: non entrare');
+  else card('c1',fq(R.qIn),'a questa quota o più alta il ROI atteso è almeno +2,0%');
+
+  if(t===0)card('c2',fq(q),'quota del minuto 0′');
+  else if(!M||!M.n)card('c2','—','nessuna quota live nel campione per questo stato');
+  else card('c2',fq(M.med),`mediana di ${M.n} quote live, ${Math.max(0,t-M.k)}′–${Math.min(90,t+M.k)}′`+(M.n<3?' (troppo poche)':''));
+
+  if(!n||!p)card('c3','—',p===0?'non entrare':'non stimabile');
+  else if(t===0)card('c3',fq(R.qIn),'al 0′ vale la quota minima (ROI +2,0%)');
+  else{const cons=Mok?Math.max(R.qLive,M.med):R.qLive;
+    const regola=R.roi0>ROI_MIN+EPS?`ROI 0′ ${fr(R.roi0)} + 1 punto`:`ROI 0′ ${fr(R.roi0)} non sopra il 2%: basta il 2%`;
+    let sub=`minima live ${fq(R.qLive)} → ROI ${fr(R.sogliaLive)} (${regola})`;
+    if(Mok){const ok=M.o.filter(x=>x>=R.qLive-EPS).length/M.n;if(M.med>R.qLive)sub+=' · il mercato di solito paga di più: non accontentarti';sub+=` · mercato ≥ minima live nel ${pct(ok)} dei casi`;}
+    else sub+=' · poche quote live: vale la minima live';
+    card('c3',fq(cons),sub);}
+
+  if(t===0)card('c4','—','al 0′ non c\'è uscita');
+  else if(!n)card('c4','—','nessuna partita simile');
+  else if(p===0)card('c4','qualsiasi','in questo stato non ha mai vinto: bancare rende sempre più che tenere');
+  else if(p===1)card('c4','—','in questo stato ha sempre vinto: bancare rende meno che tenere');
+  else{let sub=`banca solo sotto questa quota: il cashout rende più che portarla a termine (tenere vale in media ${fe(R.tenere*STAKE)} con entrata a ${fq(q)} al 0′)`;
+    if(Mok)sub+=` · mercato sotto questa quota nel ${pct(M.o.filter(x=>x<R.lMax-EPS).length/M.n)} dei casi`;
+    card('c4',fq(R.lMax),sub);}
+
+  if(R.roi0<ROI_MIN-EPS)avv.push(`Al 0′ la quota ${fq(q)} dà ROI ${fr(R.roi0)}: sotto il minimo del 2%`+(R.p0>0?` (serve almeno ${fq((1+ROI_MIN)/R.p0)}).`:'.'));
+  if(n===0)avv.push('Nessuna partita simile in questo stato: le quote non sono stimabili.');
+  if(n>=1&&n<=9)avv.push('Stima poco affidabile: meno di 10 partite.');
+  if(t===FINE)avv.push('Al 90′ (recupero incluso) la partita è finita: ingresso e uscita sono solo teorici.');
+  $('avv').innerHTML=avv.map(a=>`<div class="warn">⚠︎ ${a}</div>`).join('');
+
+  $('stat').innerHTML=`Vinte in questo stato: <b>${R.vinte}/${n}${n?' ('+fp(p)+')':''}</b><br>ROI tenendo fino alla fine (entrata al 0′ a ${fq(q)}): ${fr(R.tenere)}<br>Esito finale nel campione: 1: ${R.fin['1']} · X: ${R.fin['X']} · 2: ${R.fin['2']}`;
+
+  const nota=R.ntot>=MIN_CAMPIONE?`minimo ${MIN_CAMPIONE}`:`nel file ce ne sono meno di ${MIN_CAMPIONE}: le uso tutte`;
+  let h=`Finestra automatica: ${fq(q-R.w)}–${fq(q+R.w)} (±${fq(R.w)}) · ${R.S.length} partite simili (${nota})<br>Dato originale al 0′: ROI ${fr(R.roi0)} · quota ${fq(q)} · vinte ${R.w0}/${R.S.length} (${fp(R.p0)})`;
+  if(t>0){h+=`<br><br>Partite non ricostruibili al ${etichetta(t)}: ${R.nr.length}`;R.nr.forEach(r=>h+=`<br>– ${r.label}${r.nota?' ['+r.nota+']':''}`);}
+  const esc=rows.filter(r=>r.escluso);
+  if(esc.length){h+=`<br><br>Escluse da ogni calcolo per dati in contraddizione: ${esc.length}`;esc.forEach(r=>h+=`<br>– ${r.label}: ${r.nota}`);}
+  h+='<br><br>Quote live: quota del 1 subito prima di ogni gol (escluse quelle con *). Uscita = cashout pieno, senza commissione, stake 50 €.';
+  $('det').innerHTML=h;
+}
+
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{punt=b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));render();}));
+$('t').addEventListener('input',render);
+$('q').addEventListener('input',()=>{LS.set('b1_q',$('q').value);render();});
+$('mm').addEventListener('click',()=>{$('t').value=Math.max(0,+$('t').value-1);render();});
+$('mp').addEventListener('click',()=>{$('t').value=Math.min(90,+$('t').value+1);render();});
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{let txt;try{txt=new TextDecoder('utf-8',{fatal:true}).decode(rd.result);}catch(err){txt=new TextDecoder('windows-1252').decode(rd.result);}
+    const quando=new Date().toLocaleDateString('it-IT');
+    LS.set('b1_csv',txt);LS.set('b1_nome',f.name);LS.set('b1_data',quando);
+    carica(txt,f.name,quando);e.target.value='';};
+  rd.readAsArrayBuffer(f);
+});
+
+(function(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+  x.fillStyle='#1a6bd1';x.fillRect(0,0,180,180);x.fillStyle='#fff';x.font='bold 84px -apple-system,Helvetica,Arial';
+  x.textAlign='center';x.textBaseline='middle';x.fillText('B1',90,96);$('icon').href=c.toDataURL('image/png');}catch(e){}})();
+
+$('q').value=LS.get('b1_q')||'';
+const salvato=LS.get('b1_csv');
+if(salvato)carica(salvato,LS.get('b1_nome')||'CSV',LS.get('b1_data')||'');else render();
+</script>
+</body>
+</html>
