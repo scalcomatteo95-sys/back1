@@ -12,38 +12,75 @@
 <link rel="apple-touch-icon" id="icon" href="">
 <title>Back 1</title>
 <style>
-:root{--bg:#f5f4ef;--card:#fff;--tx:#1f1f1d;--tx2:#6b6a65;--bd:rgba(0,0,0,.1);--acc:#1a6bd1;--accbg:#e6f0fb;--warn:#9a5b00;--err:#b3261e}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1c1a;--card:#262624;--tx:#ececea;--tx2:#a3a29c;--bd:rgba(255,255,255,.12);--acc:#7fb0f0;--accbg:#1d3350;--warn:#e9b45a;--err:#f28b82}}
+:root{--bg:#f5f4ef;--card:#fff;--tx:#1f1f1d;--tx2:#6b6a65;--bd:rgba(0,0,0,.1);--acc:#1a6bd1;--accbg:#e6f0fb;--warn:#9a5b00;--err:#b3261e;--ok:#2e7d32}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1a;--card:#262624;--tx:#ececea;--tx2:#a3a29c;--bd:rgba(255,255,255,.12);--acc:#7fb0f0;--accbg:#1d3350;--warn:#e9b45a;--err:#f28b82;--ok:#81c784}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 24px);-webkit-text-size-adjust:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .ttl{font-size:22px;font-weight:600}
 .sm{font-size:13px}.muted{color:var(--tx2)}
 button,.btn{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn{display:inline-flex;align-items:center;color:var(--acc);font-weight:500;white-space:nowrap}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 0 8px;margin-bottom:6px}
+.tabs button{text-align:left;padding:8px 9px;min-height:70px;font-size:12px;line-height:1.35;color:var(--tx2)}
+.tabs button b{display:block;font-size:14px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button .acc{color:var(--acc);font-weight:600}
+.tabs button.on{border:2px solid var(--acc);background:var(--accbg)}
+.nm{display:flex;gap:8px;margin-bottom:12px}
+.nm input{flex:1;min-width:0;font-size:16px;padding:6px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);min-height:42px}
+.nm button{min-height:42px;padding:6px 12px;font-size:14px}
+.warnb{color:var(--err);border-color:var(--err)}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
 .row{display:flex;gap:14px;flex-wrap:wrap}
 .fld{flex:1;min-width:130px}
 .lbl{font-size:13px;color:var(--tx2);margin-bottom:6px}
 #q{width:100%;font-size:22px;font-weight:600;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);min-height:48px}
 .seg{display:flex;gap:6px}.seg button{flex:1;font-size:20px;font-weight:600;min-height:48px;padding:0}
-.seg button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.seg button.on,.pre button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.seg.sm{gap:4px}.seg.sm button{flex:none;width:36px;font-size:16px;min-height:38px}
+.pre{display:flex;gap:6px;margin-top:10px}.pre button{flex:1;min-width:0;padding:0;min-height:40px;font-size:14px;font-weight:600}
+.sel{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);min-height:38px}
 .tl{float:right;font-size:18px;font-weight:600;color:var(--tx)}
 .slider{display:flex;align-items:center;gap:10px}
 .slider button{width:48px;min-height:48px;font-size:22px;padding:0}
 input[type=range]{flex:1;height:40px;accent-color:var(--acc)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid,.m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
 .card.main{border:2px solid var(--acc)}
-.card .l{font-size:12px;color:var(--tx2)}
+.card .l,.cbox .l,.mc .l{font-size:12px;color:var(--tx2)}
 .card .v{font-size:28px;font-weight:600;margin:2px 0;font-variant-numeric:tabular-nums}
 .card.main .v{color:var(--acc)}
-.card .s{font-size:12px;color:var(--tx2);line-height:1.35}
+.card .s,.cbox .s,.mc .s{font-size:12px;color:var(--tx2);line-height:1.35}
+.cbox{border:2px solid var(--acc);background:var(--accbg)}
+.cbox .l{font-size:14px;color:var(--acc);font-weight:600}
+.cbox .big{font-size:40px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.2;margin:2px 0 4px}
+.mc{background:var(--bg);border-radius:10px;padding:10px 12px}
+.mc .v{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)}.neg{color:var(--err)}
+.lg{font-size:12px;color:var(--tx2);display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.dot{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 .warn{font-size:14px;color:var(--warn);margin:6px 2px}
 .err{color:var(--err)}
 .stat{font-size:15px;line-height:1.7}
 details summary{font-weight:500;cursor:pointer}
 .det{font-size:13px;color:var(--tx2);line-height:1.6;margin-top:8px;word-break:break-word}
+.rg{border-top:1px solid var(--bd);padding:10px 0}
+.rg.off{opacity:.45}
+.rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rh .mn{font-weight:600;min-width:52px}
+.ri{display:flex;gap:8px;margin-top:8px;align-items:center}
+.ri input,#lq{flex:1;min-width:0;width:100%;font-size:17px;padding:6px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);min-height:42px;font-variant-numeric:tabular-nums}
+.ri input.ok{border:2px solid var(--ok)}.ri input.ko{border:2px solid var(--err)}
+.eu{color:var(--tx2)}
+.rr{font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.4}
+.prs{width:100%;margin-top:4px;color:var(--acc);font-weight:600}
+.sw{position:relative;width:51px;height:31px;flex:none;margin-left:auto}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:var(--bd);border-radius:31px;transition:.2s}
+.sw span:before{content:'';position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked+span{background:#34c759}
+.sw input:checked+span:before{transform:translateX(20px)}
+.tot{margin-top:6px;padding-top:10px;border-top:1px solid var(--bd);font-size:15px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -52,13 +89,18 @@ details summary{font-weight:500;cursor:pointer}
   <label class="btn">Carica CSV<input type="file" id="file" accept=".csv,text/csv,text/plain" hidden></label>
 </div>
 
+<div class="tabs" id="tabs"><button data-i="0"></button><button data-i="1"></button><button data-i="2"></button></div>
+
 <div class="box">
+  <div class="nm"><input id="nome" autocomplete="off" placeholder="Nome partita (facoltativo)"><button id="sv">Svuota</button></div>
   <div class="row">
     <div class="fld"><div class="lbl">Quota del 1 al 0′</div><input id="q" inputmode="decimal" autocomplete="off" placeholder="1,50"><div id="qerr" class="err sm"></div></div>
-    <div class="fld"><div class="lbl">Punteggio</div><div class="seg"><button data-s="1">1</button><button data-s="X" class="on">X</button><button data-s="2">2</button></div></div>
+    <div class="fld"><div class="lbl">Punteggio</div><div class="seg" id="segMain"><button data-s="1">1</button><button data-s="X" class="on">X</button><button data-s="2">2</button></div>
+      <select id="marg" class="sel" style="width:100%;margin-top:8px;display:none"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option></select></div>
   </div>
   <div class="lbl" style="margin-top:14px">Minuto <span id="tl" class="tl">30′</span></div>
   <div class="slider"><button id="mm" aria-label="Minuto precedente">−</button><input type="range" id="t" min="0" max="90" step="1" value="30"><button id="mp" aria-label="Minuto successivo">+</button></div>
+  <div class="pre" id="pre"><button data-t="0">0′</button><button data-t="15">15′</button><button data-t="30">30′</button><button data-t="45">HT</button><button data-t="60">60′</button><button data-t="75">75′</button></div>
 </div>
 
 <div class="grid">
@@ -67,20 +109,40 @@ details summary{font-weight:500;cursor:pointer}
   <div class="card main"><div class="l">Quota consigliata</div><div class="v" id="c3">—</div><div class="s" id="c3s"></div></div>
   <div class="card"><div class="l">Quota massima bancata</div><div class="v" id="c4">—</div><div class="s" id="c4s"></div></div>
 </div>
+<div class="box cbox"><div class="l">Cashout minimo da accettare</div><div class="big" id="cbv">—</div><div class="s" id="cbs"></div></div>
 <div id="avv"></div>
+
+<div class="box">
+  <div style="font-weight:600">Calcolatore posizione</div>
+  <div class="sm muted">Accendi le righe in cui sei entrato. Contano solo le righe fino al minuto attuale.</div>
+  <div id="righe"></div>
+  <button id="pros" class="prs">Prosegui</button>
+  <div id="tot" class="tot"></div>
+  <div class="lbl" style="margin-top:12px">Quota bancata attuale (mercato)</div>
+  <input id="lq" inputmode="decimal" autocomplete="off" placeholder="es. 1,60">
+  <div id="cash" class="stat" style="margin-top:8px"></div>
+</div>
+
 <div id="stat" class="box stat">Carica il file CSV con il pulsante in alto per iniziare.</div>
+<div id="bt" class="box"></div>
 <details class="box"><summary>Dettagli campione</summary><div id="det" class="det"></div></details>
 
 <script>
-const FINE=90,STAKE=50,MIN_CAMPIONE=50,ROI_MIN=0.02,MARGINE=0.01,EPS=1e-9;
+const FINE=90,STAKE=50,FRAZ_CAMPIONE=1/3,K_PRIOR=10,BT_BASE=30,ROI_MIN=0.02,MARGINE=0.01,EPS=1e-9,NP=3;
+const RIGHE=[0,15,30,45,60,75];
 const RE_MIN=/^(\d+)(?:\+\d*)?\s*['′’]/,RE_PUNT=/(\d+)\s*-\s*(\d+)/,RE_ODD=/\(([^)]*)\)/;
 const NOMI={45:'parziale HT',60:'diff_60',75:'diff_75',85:'diff_85',90:'risultato finale'};
 const COLS=["data","campionato","casa","ospite","quota_1","fascia","esito","ht_casa","ht_ospite","ft_casa","ft_ospite","min_primo_gol","primo_gol","diff_45","diff_60","diff_75","diff_85","profitto_eur","eventi_gol"];
 const $=id=>document.getElementById(id);
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function num(s){s=(s||'').trim().replace(',','.');if(!s)return null;const v=Number(s);return isFinite(v)?v:null;}
 function segno(h,a){return h>a?'1':(h<a?'2':'X');}
+// d = differenza reti casa-ospite; s = 1/X/2; m = vantaggio: '0' tutti, '1', '2', '3' (3 o più)
+function inStato(d,s,m){if(s==='X')return d===0;const a=s==='1'?d:-d;if(a<=0)return false;if(m==='0')return true;if(m==='3')return a>=3;return a===+m;}
+function descr(s,m){if(s==='X'||m==='0')return s;const sg=s==='1'?'+':'−';return s+' ('+(m==='3'?(s==='1'?'≥+3':'≤−3'):sg+m)+')';}
 
+// ---------- lettura CSV ----------
 function leggiCsv(testo){
   let righe=testo.replace(/^\uFEFF/,'').split(/\r?\n/).filter(r=>r.trim());
   if(!righe.length)return[];
@@ -89,7 +151,7 @@ function leggiCsv(testo){
   const n=cols.length;
   return righe.map(r=>{let f=r.split(';');if(f.length>n)f=f.slice(0,n-1).concat([f.slice(n-1).join(';')]);
     const d={};cols.forEach((c,i)=>d[c]=i<f.length?f[i]:'');
-    return{q:num(d.quota_1),esito:(d.esito||'').trim().toUpperCase(),htc:num(d.ht_casa),hto:num(d.ht_ospite),ftc:num(d.ft_casa),fto:num(d.ft_ospite),mpg:num(d.min_primo_gol),d45:num(d.diff_45),d60:num(d.diff_60),d75:num(d.diff_75),d85:num(d.diff_85),ev:d.eventi_gol||'',label:`${d.data||''} ${d.casa||''} – ${d.ospite||''}`};});
+    return{data:(d.data||'').trim(),q:num(d.quota_1),esito:(d.esito||'').trim().toUpperCase(),htc:num(d.ht_casa),hto:num(d.ht_ospite),ftc:num(d.ft_casa),fto:num(d.ft_ospite),mpg:num(d.min_primo_gol),d45:num(d.diff_45),d60:num(d.diff_60),d75:num(d.diff_75),d85:num(d.diff_85),ev:d.eventi_gol||'',label:`${d.data||''} ${d.casa||''} – ${d.ospite||''}`};});
 }
 
 function analizzaEventi(s){
@@ -130,7 +192,7 @@ function percorsi(gol,anc,liberi,lLib,t){
 }
 
 function preparaRiga(r){
-  r.stati=new Array(FINE+1).fill(null);r.nota='';r.escluso=false;r.obs=[];
+  r.poss=new Array(FINE+1).fill(null);r.nota='';r.escluso=false;r.obs=[];
   if(!(r.esito==='W'||r.esito==='L')||r.q==null)return;
   if(r.ftc==null||r.fto==null){r.nota='risultato finale mancante';return;}
   const contr=[],G=Math.round(r.ftc+r.fto);
@@ -158,72 +220,256 @@ function preparaRiga(r){
   if(contr.length){r.escluso=true;r.nota=contr.join('; ');return;}
   let prev=0,noto=true;
   for(const it of items){if(it.k==='buco'){noto=false;continue;}
-    if(noto&&it.odd!=null)r.obs.push({m:it.m,s:segno(prev,0),odd:it.odd});
+    if(noto&&it.odd!=null)r.obs.push({m:it.m,d:prev,odd:it.odd});
     if(it.d!=null){prev=it.d;noto=true;}else noto=false;}
-  r.stati[0]='X';
+  r.poss[0]=[0];
   for(let t=1;t<=FINE;t++){
-    if(anc[t]!==undefined)r.stati[t]=segno(anc[t],0);
-    else if(mpg!=null&&t<mpg)r.stati[t]='X';
-    else if(G===0)r.stati[t]='X';
-    else if(usa){const sg=new Set([...percorsi(gol,usa,liberi,lLib,t)].map(d=>segno(d,0)));if(sg.size===1)r.stati[t]=[...sg][0];}}
+    let P=null;
+    if(anc[t]!==undefined)P=[anc[t]];
+    else if(mpg!=null&&t<mpg)P=[0];
+    else if(G===0)P=[0];
+    else if(usa){const ds=percorsi(gol,usa,liberi,lLib,t);if(ds.size)P=[...ds];}
+    r.poss[t]=P;}
 }
 
+// true = nello stato, false = fuori stato, null = non ricostruibile
+function stato(r,t,s,m){const P=r.poss[t];if(!P)return null;let k=0;for(const d of P)if(inStato(d,s,m))k++;return k===P.length?true:(k===0?false:null);}
+
+// ---------- calcoli ----------
 function finestra(rows,q){
   const dati=rows.filter(r=>(r.esito==='W'||r.esito==='L')&&r.q!=null&&!r.escluso);
-  if(!dati.length)return{dati,w:null,S:[]};
+  if(!dati.length)return{dati,w:null,S:[],minC:0};
+  const minC=Math.max(1,Math.ceil(dati.length*FRAZ_CAMPIONE-1e-9));
   const dist=dati.map(r=>Math.abs(r.q-q)).sort((a,b)=>a-b);
-  const w=Math.ceil(dist[Math.min(MIN_CAMPIONE,dist.length)-1]*100-1e-6)/100;
-  return{dati,w,S:dati.filter(r=>Math.abs(r.q-q)<=w+EPS)};
+  const w=Math.ceil(dist[Math.min(minC,dist.length)-1]*100-1e-6)/100;
+  return{dati,w,S:dati.filter(r=>Math.abs(r.q-q)<=w+EPS),minC};
 }
 
-function calcola(F,q,t,s){
-  const{dati,w,S}=F;if(!dati.length)return null;
-  const w0=S.filter(r=>r.esito==='W').length,p0=w0/S.length,roi0=p0*q-1;
-  const sogliaLive=roi0>ROI_MIN+EPS?roi0+MARGINE:ROI_MIN;
-  const sub=[],nr=[];
-  for(const r of S){const st=r.stati[t];if(st==null)nr.push(r);else if(st===s)sub.push(r);}
-  const n=sub.length,vinte=sub.filter(r=>r.esito==='W').length,p=n?vinte/n:null;
-  const fin={'1':0,'X':0,'2':0};for(const r of sub)fin[segno(r.ftc,r.fto)]++;
-  const qIn=p?(1+ROI_MIN)/p:null,qLive=p?(1+sogliaLive)/p:null,tenere=n?p*q-1:null,lMax=(n&&t>0&&p>0&&p<1)?1/p:null;
-  return{S,w,w0,p0,roi0,sogliaLive,n,vinte,p,fin,nr,qIn,qLive,tenere,lMax,ntot:dati.length};
-}
-
-function mercato(S,t,s){
+function mercato(S,t,s,m){
   if(t===0)return null;
-  for(let k=5;k<=15;k+=5){const o=[];for(const r of S)for(const ob of r.obs)if(ob.s===s&&Math.abs(ob.m-t)<=k)o.push(ob.odd);
+  for(let k=5;k<=15;k+=5){const o=[];for(const r of S)for(const ob of r.obs)if(inStato(ob.d,s,m)&&Math.abs(ob.m-t)<=k)o.push(ob.odd);
     if(o.length>=5||k===15){o.sort((a,b)=>a-b);const med=o.length?(o.length%2?o[(o.length-1)/2]:(o[o.length/2-1]+o[o.length/2])/2):null;return{n:o.length,k,med,o};}}
 }
 
+function calcola(F,q,t,s,m){
+  const{dati,w,S,minC}=F;if(!dati.length)return null;
+  const w0=S.filter(r=>r.esito==='W').length,n0=S.length,p0raw=w0/n0,p0=(w0+K_PRIOR/q)/(n0+K_PRIOR),roi0=p0*q-1,roi0raw=p0raw*q-1;
+  const sogliaLive=roi0>ROI_MIN+EPS?roi0+MARGINE:ROI_MIN;
+  const sub=[],nr=[];
+  for(const r of S){const st=stato(r,t,s,m);if(st===null)nr.push(r);else if(st)sub.push(r);}
+  const n=sub.length,vinte=sub.filter(r=>r.esito==='W').length,praw=n?vinte/n:null;
+  const M=mercato(S,t,s,m);
+  let prior=null,src='';
+  if(t===0){prior=1/q;src=`quota ${fq(q)} (${fp(1/q)})`;}
+  else if(M&&M.n>=3&&M.med>1){prior=1/M.med;src=`mercato live ${fq(M.med)} (${fp(prior)})`;}
+  else{let a=0,b=0;for(const r of dati)if(stato(r,t,s,m)===true){a++;if(r.esito==='W')b++;}if(a){prior=b/a;src=`tutto il file ${b}/${a} (${fp(prior)})`;}}
+  const p=n?(prior==null?praw:(vinte+K_PRIOR*prior)/(n+K_PRIOR)):null;
+  const fin={'1':0,'X':0,'2':0};for(const r of sub)fin[segno(r.ftc,r.fto)]++;
+  const qIn=p?(1+ROI_MIN)/p:null,qLive=p?(1+sogliaLive)/p:null,tenere=n?p*q-1:null,lMax=(n&&t>0&&p>0&&p<1)?1/p:null;
+  return{S,w,w0,p0,p0raw,roi0,roi0raw,sogliaLive,n,vinte,p,praw,prior,src,M,fin,nr,qIn,qLive,tenere,lMax,ntot:dati.length,minC};
+}
+
+function backtest(rows){
+  const D=rows.map((r,i)=>({r,i})).filter(x=>(x.r.esito==='W'||x.r.esito==='L')&&x.r.q!=null&&!x.r.escluso)
+    .sort((a,b)=>a.r.data<b.r.data?-1:a.r.data>b.r.data?1:a.i-b.i).map(x=>x.r);
+  let cs=0,ca=0,N=0,nE=0;const sS=[0],sA=[0];let primo='';
+  for(let i=0;i<D.length;i++){
+    const r=D[i],prev=[];for(let j=0;j<i;j++)if(D[j].data<r.data)prev.push(D[j]);
+    if(prev.length<BT_BASE)continue;
+    if(!primo)primo=r.data;
+    const F=finestra(prev,r.q),w0=F.S.filter(x=>x.esito==='W').length,n=F.S.length;
+    const p=(w0+K_PRIOR/r.q)/(n+K_PRIOR),entra=r.q>=(1+ROI_MIN)/p-EPS;
+    const prof=r.esito==='W'?STAKE*(r.q-1):-STAKE;
+    N++;ca+=prof;if(entra){nE++;cs+=prof;}
+    sS.push(cs);sA.push(ca);}
+  if(!N)return null;
+  const nK=N-nE;
+  return{N,nE,nK,cs,ca,sS,sA,primo,roiS:nE?cs/(nE*STAKE):null,roiA:ca/(N*STAKE),roiK:nK?(ca-cs)/(nK*STAKE):null};
+}
+
+// ---------- formattazione ----------
 const fq=x=>x==null?'—':x.toFixed(2).replace('.',',');
 const fr=x=>{if(x==null)return'—';const v=Math.round(x*1000)/10;return(v<0?'−':'+')+Math.abs(v).toFixed(1).replace('.',',')+'%';};
 const fe=x=>{if(x==null)return'—';const v=Math.round(x*100)/100;return(v<0?'−':'+')+Math.abs(v).toFixed(2).replace('.',',')+' €';};
+const fa=x=>x==null?'—':(Math.round(x*100)/100).toFixed(2).replace('.',',')+' €';
 const fp=x=>(x*100).toFixed(1).replace('.',',')+'%';
 const pct=x=>Math.round(x*100)+'%';
+const cls=x=>x==null?'':(x>=0?'pos':'neg');
 function etichetta(t){return t===0?'0′':t===45?'Fine 1° tempo (45′)':t===FINE?'Fine partita (90′)':t+'′';}
+function etR(m){return m===0?'0′':m===45?'Fine HT':m+'′';}
+function opzMarg(sel,s,pre){const sg=s==='2'?'−':'+';const tx=['tutti',sg+'1',sg+'2',s==='2'?'≤−3':'≥+3'];[...sel.options].forEach((o,i)=>o.textContent=pre+tx[i]);}
 
-let rows=[],nome='',punt='X',cache={q:null,F:null};
+function grafico(a,b){
+  const W=340,H=130,P=6;if(a.length<2)return'';
+  const all=a.concat(b,[0]);let mn=Math.min(...all),mx=Math.max(...all);if(mx-mn<1)mx=mn+1;
+  const X=i=>P+(W-2*P)*i/(a.length-1),Y=v=>P+(H-2*P)*(mx-v)/(mx-mn);
+  const pl=s=>s.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" role="img" aria-label="Guadagno cumulato nel backtest"><line x1="${P}" x2="${W-P}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" style="stroke:var(--tx2)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><polyline fill="none" style="stroke:var(--tx2)" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${pl(b)}"/><polyline fill="none" style="stroke:var(--acc)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${pl(a)}"/></svg>`;
+}
+
+function renderBT(){
+  const B=backtest(rows);
+  if(!B){$('bt').innerHTML=`<div style="font-weight:600">Backtest ingressi al 0′</div><div class="sm muted">Servono almeno ${BT_BASE} partite di giorni precedenti per iniziare.</div>`;return;}
+  const d=B.roiS==null?null:B.roiS-B.roiA;
+  const verd=B.nE===0?'Con le regole non saresti mai entrato.':(d>0.0005?`Le regole hanno alzato il ROI di ${(d*100).toFixed(1).replace('.',',')} punti.`:(d<-0.0005?`Le regole hanno abbassato il ROI di ${(-d*100).toFixed(1).replace('.',',')} punti.`:'Le regole non hanno cambiato il ROI.'));
+  const salt=B.nK?`Partite saltate: ${B.nK}, avrebbero reso <span class="${cls(B.roiK)}">${fr(B.roiK)}</span> (${fe(B.ca-B.cs)}).`:'Nessuna partita saltata: il filtro non ha mai scartato.';
+  $('bt').innerHTML=`<div style="font-weight:600">Backtest ingressi al 0′</div>
+  <div class="m2" style="margin-top:8px"><div class="mc"><div class="l">Con le regole</div><div class="v ${cls(B.roiS)}">${fr(B.roiS)}</div><div class="s">${B.nE} partite · ${fe(B.cs)}</div></div>
+  <div class="mc"><div class="l">Entrando sempre</div><div class="v ${cls(B.roiA)}">${fr(B.roiA)}</div><div class="s">${B.N} partite · ${fe(B.ca)}</div></div></div>
+  ${grafico(B.sS,B.sA)}
+  <div class="lg"><span><span class="dot" style="background:var(--acc)"></span>con le regole</span><span><span class="dot" style="background:var(--tx2)"></span>entrando sempre</span><span>guadagno cumulato, stake 50 €</span></div>
+  <div style="font-size:15px;margin-top:10px;line-height:1.6"><b>${verd}</b><br>${salt}</div>
+  <div class="sm muted" style="margin-top:6px">Ogni partita è giudicata solo con le partite dei giorni precedenti (dal ${B.primo}; le prime ${BT_BASE} fanno da base). Con poche centinaia di partite, differenze di pochi punti possono essere caso. Live e cashout non sono inclusi: nel CSV mancano le quote ai minuti di ingresso.</div>`;
+}
+
+// ---------- partite (fino a 3), salvate sul telefono ----------
+function nuova(){const r={};RIGHE.forEach(m=>r[m]={on:false,q:'',imp:'50',s:'X',mg:'0'});return{nome:'',q:'',punt:'X',marg:'0',t:30,vis:1,lq:'',r};}
+let rows=[],nome='',cache=new Map(),cur=0;
+const PT=[];for(let i=0;i<NP;i++)PT.push(nuova());
+const SEG=['1','X','2'],MG=['0','1','2','3'];
+function salva(){LS.set('b1_partite',JSON.stringify({cur,PT}));}
+function caricaStato(){
+  try{const o=JSON.parse(LS.get('b1_partite')||'null');
+    if(!o||!Array.isArray(o.PT))return false;
+    for(let i=0;i<NP;i++){const s=o.PT[i];if(!s)continue;const b=nuova();
+      b.nome=String(s.nome||'');b.q=String(s.q||'');b.punt=SEG.includes(s.punt)?s.punt:'X';b.marg=MG.includes(s.marg)?s.marg:'0';
+      b.t=Number.isFinite(+s.t)?Math.max(0,Math.min(FINE,Math.round(+s.t))):30;b.vis=Math.max(1,Math.min(RIGHE.length,Math.round(+s.vis)||1));b.lq=String(s.lq||'');
+      for(const m of RIGHE){const x=s.r&&s.r[m];if(x)b.r[m]={on:!!x.on,q:String(x.q||''),imp:x.imp==null?'50':String(x.imp),s:SEG.includes(x.s)?x.s:'X',mg:MG.includes(x.mg)?x.mg:'0'};}
+      PT[i]=b;}
+    cur=Math.max(0,Math.min(NP-1,Math.round(+o.cur)||0));return true;
+  }catch(e){return false;}
+}
+
+$('righe').innerHTML=RIGHE.map(m=>`<div class="rg off" id="rg${m}">
+  <div class="rh"><span class="mn">${etR(m)}</span>
+  ${m===0?'<span class="sm muted">punteggio X</span>':`<div class="seg sm" data-r="${m}"><button data-s="1">1</button><button data-s="X" class="on">X</button><button data-s="2">2</button></div><select class="sel" id="rm${m}" style="visibility:hidden"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option></select>`}
+  <label class="sw" aria-label="Riga ${etR(m)} attiva"><input type="checkbox" id="ra${m}"><span></span></label></div>
+  <div class="ri"><input id="rq${m}" inputmode="decimal" autocomplete="off" placeholder="quota" aria-label="Quota ${etR(m)}"><input id="ri${m}" inputmode="decimal" autocomplete="off" value="50" placeholder="importo" aria-label="Importo ${etR(m)}"><span class="eu">€</span></div>
+  <div class="rr" id="rr${m}"></div></div>`).join('');
+
+function aggiornaVis(){const v=PT[cur].vis;RIGHE.forEach((m,i)=>$('rg'+m).style.display=i<v?'':'none');const b=$('pros');if(v<RIGHE.length){b.style.display='';b.textContent='Prosegui → '+etR(RIGHE[v]);}else b.style.display='none';}
+function leggiDOM(){const st=PT[cur];st.nome=$('nome').value;st.q=$('q').value;st.t=+$('t').value;st.lq=$('lq').value;
+  for(const m of RIGHE){const x=st.r[m];x.on=$('ra'+m).checked;x.q=$('rq'+m).value;x.imp=$('ri'+m).value;if(m)x.mg=$('rm'+m).value;}}
+function scriviDOM(){const st=PT[cur];$('nome').value=st.nome;$('q').value=st.q;$('t').value=st.t;$('lq').value=st.lq;
+  $('segMain').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.s===st.punt));opzMarg($('marg'),st.punt,'Vantaggio: ');$('marg').value=st.marg;
+  for(const m of RIGHE){const x=st.r[m];$('ra'+m).checked=x.on;$('rq'+m).value=x.q;$('ri'+m).value=x.imp;
+    if(m){const sg=document.querySelector(`.seg[data-r="${m}"]`);sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===x.s));
+      const sel=$('rm'+m);opzMarg(sel,x.s,'');sel.value=x.mg;sel.style.visibility=x.s==='X'?'hidden':'visible';}}
+  aggiornaVis();}
 
 function carica(testo,n,quando){
-  rows=leggiCsv(testo);rows.forEach(preparaRiga);nome=n;cache={q:null,F:null};
+  rows=leggiCsv(testo);rows.forEach(preparaRiga);nome=n;cache=new Map();
   const wl=rows.filter(r=>(r.esito==='W'||r.esito==='L')&&r.q!=null);
   const esc=wl.filter(r=>r.escluso).length;
   $('fn').textContent=`${nome}${quando?' · caricato il '+quando:''} · ${wl.length-esc} partite usate · ${esc} escluse`;
-  render();
+  renderBT();render();
 }
-function getF(q){if(cache.q!==q)cache={q,F:finestra(rows,q)};return cache.F;}
+function getF(q){if(!cache.has(q))cache.set(q,finestra(rows,q));return cache.get(q);}
 function card(id,v,s){$(id).textContent=v;$(id+'s').textContent=s;}
 
-function render(){
-  const t=+$('t').value;$('tl').textContent=etichetta(t);
-  if(!rows.length){['c1','c2','c3','c4'].forEach(c=>card(c,'—',''));$('stat').textContent='Carica il file CSV con il pulsante in alto per iniziare.';$('avv').innerHTML='';$('det').innerHTML='';return;}
-  const q=num($('q').value);
-  if(q==null||q<=1){$('qerr').textContent='Inserisci una quota maggiore di 1';return;}
+function posizione(st,t){
+  let S=0,R=0,n=0;
+  RIGHE.forEach((m,i)=>{const x=st.r[m];if(i>=st.vis||m>t||!x.on)return;
+    const qq=num(x.q),imp=num(x.imp);
+    if(qq==null||qq<=1||imp==null||imp<=0)return;
+    S+=imp;R+=imp*qq;n++;});
+  return n?{S,R,Q:R/S,n}:null;
+}
+
+function riepilogo(st,i){
+  const tit=st.nome.trim()||`Partita ${i+1}`,q=num(st.q);
+  if(q==null||q<=1)return{tit,a:'vuota',b:'',c:''};
+  const t=st.t,s=t===0?'X':st.punt,m=s==='X'?'0':st.marg;
+  const a=`${t===45?'HT':t+'′'} · ${descr(s,m)} · q ${fq(q)}`;
+  const pos=posizione(st,t);
+  if(!pos)return{tit,a,b:'nessuna entrata',c:''};
+  if(t===0||!rows.length)return{tit,a,b:`puntati ${fa(pos.S)}`,c:''};
+  const R=calcola(getF(q),q,t,s,m);
+  if(!R||!R.n)return{tit,a,b:'cashout n.d.',c:''};
+  if(R.p===0)return{tit,a,b:'cashout: qualsiasi',c:'acc'};
+  if(R.p===1)return{tit,a,b:'tieni',c:'acc'};
+  return{tit,a,b:`cashout ≥ ${fe(R.p*pos.R-pos.S)}`,c:'acc'};
+}
+function renderTabs(){
+  document.querySelectorAll('#tabs button').forEach((b,i)=>{const r=riepilogo(PT[i],i);b.classList.toggle('on',i===cur);
+    b.innerHTML=`<b>${escH(r.tit)}</b><span>${r.a}</span><span class="${r.c}">${r.b||'&nbsp;'}</span>`;});
+}
+
+function cashBox(t,ctx,pos){
+  let v='—',tx='';
+  if(!pos)tx='Attiva almeno una riga nel calcolatore.';
+  else if(!ctx)tx='Carica il CSV e inserisci la quota al 0′.';
+  else if(t===0)tx='Al 0′ non c\'è uscita.';
+  else if(!ctx.C.n)tx=`Nessuna partita simile in stato ${descr(ctx.s,ctx.m)} al ${etichetta(t)}: non stimabile.`;
+  else{const C=ctx.C,p=C.p;
+    if(p===0){v='qualsiasi';tx='In questo stato non ha mai vinto: qualsiasi cashout rende più che tenere.';}
+    else if(p===1){v='tieni';tx='In questo stato ha sempre vinto: tenere rende più di qualsiasi cashout.';}
+    else{const ev=p*pos.R-pos.S;v=fe(ev);
+      tx=`Accetta se l'exchange offre almeno questo${ev<0?' (anche se negativo: perdi meno del valore atteso)':''}. Incasso totale ${fa(p*pos.R)} su ${fa(pos.S)} puntati · ${etichetta(t)}, stato ${descr(ctx.s,ctx.m)}, stima vittoria ${fp(p)} (${C.vinte}/${C.n})`+(C.n<10?' · ⚠︎ meno di 10 partite':'');}}
+  $('cbv').textContent=v;$('cbs').textContent=tx;
+}
+
+function renderCalc(t,ctx,pos){
+  const st=PT[cur];
+  cashBox(t,ctx,pos);
+  for(const m of RIGHE){
+    const x=st.r[m],on=x.on,qq=num(x.q),imp=num(x.imp);
+    const rs=m===0?'X':x.s,rm=rs==='X'?'0':x.mg;
+    $('rg'+m).classList.toggle('off',!on||m>t);
+    let ref,min=null;
+    if(!ctx)ref='Riferimento: carica il CSV e inserisci la quota al 0′.';
+    else{const Rr=calcola(ctx.F,ctx.q,m,rs,rm);
+      if(!Rr.n)ref='Nessuna partita simile in questo stato.';
+      else if(!Rr.p)ref=`Mai vinta in questo stato (0/${Rr.n}): non entrare.`;
+      else{
+        if(m===0){min=Rr.qIn;ref=`Minima ${fq(min)} (ROI +2,0%)`;}
+        else{min=Rr.qLive;const M=Rr.M,cons=(M&&M.n>=3)?Math.max(min,M.med):min;
+          ref=`Minima ${fq(min)}`+(cons>min+EPS?` · consigliata ${fq(cons)}`:'');}
+        ref+=` · stima ${fp(Rr.p)} (${Rr.vinte}/${Rr.n})`+(Rr.n<10?' ⚠︎ meno di 10 partite':'');}}
+    if(on&&m>t)ref+=' · Oltre il minuto attuale: non conteggiata.';
+    else if(on&&(qq==null||qq<=1||imp==null||imp<=0))ref+=' · Inserisci quota e importo.';
+    $('rr'+m).textContent=ref;
+    const qi=$('rq'+m),col=min!=null&&qq!=null&&qq>1;
+    qi.classList.toggle('ok',col&&qq>=min-EPS);qi.classList.toggle('ko',col&&qq<min-EPS);
+  }
+  if(!pos){$('tot').innerHTML='Nessuna riga attiva fino al minuto attuale.';$('cash').innerHTML='';return;}
+  $('tot').innerHTML=`Righe attive: ${pos.n} · Puntato <b>${fa(pos.S)}</b> · Quota ponderata <b>${fq(pos.Q)}</b><br>Se vince incassi ${fa(pos.R)} (netto ${fe(pos.R-pos.S)})`;
+  let h='';
+  if(!ctx)h='Carica il CSV e inserisci la quota al 0′ per il cashout.';
+  else if(t===0)h='Al 0′ non c\'è uscita.';
+  else{const{C,s,m}=ctx;
+    if(!C.n)h=`Nessuna partita simile in stato ${descr(s,m)} al ${etichetta(t)}: cashout non stimabile.`;
+    else{const p=C.p,ev=p*pos.R-pos.S;
+      h=`<b>Uscita al ${etichetta(t)}</b> · stato ${descr(s,m)} · stima vittoria ${fp(p)} (${C.vinte}/${C.n})<br>Tenere fino alla fine: valore atteso <b>${fe(ev)}</b> (ROI ${fr(p*pos.Q-1)})`;
+      if(p===0)h+='<br>Quota massima bancata: <b>qualsiasi</b> (in questo stato non ha mai vinto)';
+      else if(p===1)h+='<br>Quota massima bancata: — (in questo stato ha sempre vinto: tenere rende di più)';
+      else{const L=1/p;h+=`<br>Quota massima bancata <b>${fq(L)}</b>: banchi ${fa(pos.R/L)}, responsabilità ${fa(pos.R-pos.R/L)}, cashout ${fe(pos.R/L-pos.S)}. Sotto questa quota il cashout rende più che tenere.`;}
+      const L=num(st.lq);
+      if(L!=null&&L>1){const cs=pos.R/L-pos.S,d=cs-ev;
+        h+=`<br><br>A ${fq(L)}: banchi <b>${fa(pos.R/L)}</b>, responsabilità ${fa(pos.R-pos.R/L)}, cashout <b>${fe(cs)}</b><br>`+
+          (d>0.005?`✓ Conviene bancare: ${fe(d)} rispetto al valore atteso tenendo.`:(d<-0.005?`✗ Conviene tenere: bancare rende ${fa(-d)} in meno del valore atteso.`:'Indifferente: il cashout è pari al valore atteso.'));}
+      if(C.n<10)h+='<br>⚠︎ Stima poco affidabile: meno di 10 partite.';
+      h+='<br><span class="sm muted">Commissione exchange esclusa.</span>';}}
+  $('cash').innerHTML=h;
+}
+
+function render(){leggiDOM();disegna();renderTabs();salva();}
+
+function disegna(){
+  const st=PT[cur],t=st.t;$('tl').textContent=etichetta(t);
+  document.querySelectorAll('#pre button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t));
+  $('marg').style.display=(st.punt==='X'||t===0)?'none':'';
+  const pos=posizione(st,t);
+  if(!rows.length){['c1','c2','c3','c4'].forEach(c=>card(c,'—',''));$('stat').textContent='Carica il file CSV con il pulsante in alto per iniziare.';$('avv').innerHTML='';$('det').innerHTML='';renderCalc(t,null,pos);return;}
+  const q=num(st.q);
+  if(q==null||q<=1){$('qerr').textContent='Inserisci una quota maggiore di 1';['c1','c2','c3','c4'].forEach(c=>card(c,'—',''));$('avv').innerHTML='';$('stat').textContent='Inserisci la quota del 1 al 0′ di questa partita.';$('det').innerHTML='';renderCalc(t,null,pos);return;}
   $('qerr').textContent='';
-  let s=punt;const avv=[];
+  let s=st.punt;const avv=[];
   if(t===0&&s!=='X'){avv.push('Al minuto 0′ il punteggio è forzato a X.');s='X';}
-  const R=calcola(getF(q),q,t,s);
-  if(!R){$('stat').textContent='Nel file non ci sono partite utilizzabili con esito W o L.';return;}
-  const{n,p}=R,M=mercato(R.S,t,s),Mok=M&&M.n>=3;
+  const m=s==='X'?'0':st.marg;
+  const F=getF(q),R=calcola(F,q,t,s,m);
+  if(!R){$('stat').textContent='Nel file non ci sono partite utilizzabili con esito W o L.';renderCalc(t,null,pos);return;}
+  const{n,p}=R,M=R.M,Mok=M&&M.n>=3;
 
   if(n===0)card('c1','—','nessuna partita simile in questo stato');
   else if(p===0)card('c1','nessuna','mai vinta in questo stato: non entrare');
@@ -246,7 +492,8 @@ function render(){
   else if(!n)card('c4','—','nessuna partita simile');
   else if(p===0)card('c4','qualsiasi','in questo stato non ha mai vinto: bancare rende sempre più che tenere');
   else if(p===1)card('c4','—','in questo stato ha sempre vinto: bancare rende meno che tenere');
-  else{let sub=`banca solo sotto questa quota: il cashout rende più che portarla a termine (tenere vale in media ${fe(R.tenere*STAKE)} con entrata a ${fq(q)} al 0′)`;
+  else{const ten=pos?`tenere vale in media ${fe(p*pos.R-pos.S)} con ${fa(pos.S)} a quota ponderata ${fq(pos.Q)}`:`nessuna riga attiva: tenere vale in media ${fe(R.tenere*STAKE)} con 50 € al 0′ a ${fq(q)}`;
+    let sub=`banca solo sotto questa quota: il cashout rende più che portarla a termine (${ten})`;
     if(Mok)sub+=` · mercato sotto questa quota nel ${pct(M.o.filter(x=>x<R.lMax-EPS).length/M.n)} dei casi`;
     card('c4',fq(R.lMax),sub);}
 
@@ -256,20 +503,39 @@ function render(){
   if(t===FINE)avv.push('Al 90′ (recupero incluso) la partita è finita: ingresso e uscita sono solo teorici.');
   $('avv').innerHTML=avv.map(a=>`<div class="warn">⚠︎ ${a}</div>`).join('');
 
-  $('stat').innerHTML=`Vinte in questo stato: <b>${R.vinte}/${n}${n?' ('+fp(p)+')':''}</b><br>ROI tenendo fino alla fine (entrata al 0′ a ${fq(q)}): ${fr(R.tenere)}<br>Esito finale nel campione: 1: ${R.fin['1']} · X: ${R.fin['X']} · 2: ${R.fin['2']}`;
+  const roiTen=pos?`${n?fr(p*pos.Q-1):'—'} (tua posizione: ${fa(pos.S)} a quota ponderata ${fq(pos.Q)})`:`${fr(R.tenere)} (entrata al 0′ a ${fq(q)})`;
+  $('stat').innerHTML=`Stato: <b>${descr(s,m)}</b> al ${etichetta(t)}<br>Vinte in questo stato: <b>${R.vinte}/${n}${n?' ('+fp(R.praw)+')':''}</b>${n?` → stima corretta <b>${fp(p)}</b>`:''}<br>${n&&R.prior!=null?`<span class="sm muted">Corretta verso ${R.src}, peso ${K_PRIOR} partite</span><br>`:''}ROI tenendo fino alla fine: ${roiTen}<br>Esito finale nel campione: 1: ${R.fin['1']} · X: ${R.fin['X']} · 2: ${R.fin['2']}`;
 
-  const nota=R.ntot>=MIN_CAMPIONE?`minimo ${MIN_CAMPIONE}`:`nel file ce ne sono meno di ${MIN_CAMPIONE}: le uso tutte`;
-  let h=`Finestra automatica: ${fq(q-R.w)}–${fq(q+R.w)} (±${fq(R.w)}) · ${R.S.length} partite simili (${nota})<br>Dato originale al 0′: ROI ${fr(R.roi0)} · quota ${fq(q)} · vinte ${R.w0}/${R.S.length} (${fp(R.p0)})`;
-  if(t>0){h+=`<br><br>Partite non ricostruibili al ${etichetta(t)}: ${R.nr.length}`;R.nr.forEach(r=>h+=`<br>– ${r.label}${r.nota?' ['+r.nota+']':''}`);}
+  let h=`Finestra automatica: ${fq(q-R.w)}–${fq(q+R.w)} (±${fq(R.w)}) · ${R.S.length} partite simili (minimo 33,3% del file = ${R.minC} su ${R.ntot})<br>Dato originale al 0′: vinte ${R.w0}/${R.S.length} (${fp(R.p0raw)}) · ROI grezzo ${fr(R.roi0raw)} · ROI corretto ${fr(R.roi0)} a quota ${fq(q)}`;
+  if(t>0){h+=`<br><br>Partite non ricostruibili al ${etichetta(t)} per lo stato ${descr(s,m)}: ${R.nr.length}`;R.nr.forEach(r=>h+=`<br>– ${r.label}${r.nota?' ['+r.nota+']':''}`);}
   const esc=rows.filter(r=>r.escluso);
   if(esc.length){h+=`<br><br>Escluse da ogni calcolo per dati in contraddizione: ${esc.length}`;esc.forEach(r=>h+=`<br>– ${r.label}: ${r.nota}`);}
-  h+='<br><br>Quote live: quota del 1 subito prima di ogni gol (escluse quelle con *). Uscita = cashout pieno, senza commissione, stake 50 €.';
+  h+=`<br><br>Stima corretta = (vinte + ${K_PRIOR} × p riferimento) / (partite + ${K_PRIOR}). Riferimento: al 0′ la quota inserita, live la mediana delle quote live dello stato, altrimenti lo stesso stato su tutto il file.<br>Quote live: quota del 1 subito prima di ogni gol (escluse quelle con *). Uscita = cashout pieno, senza commissione. Quota ponderata = Σ(importo × quota) / Σ importo.`;
   $('det').innerHTML=h;
+
+  renderCalc(t,{F,q,s,m,C:R},pos);
 }
 
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{punt=b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));render();}));
+// ---------- eventi ----------
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===cur)return;leggiDOM();cur=i;scriviDOM();render();window.scrollTo(0,0);});
+let svTimer=null;
+$('sv').addEventListener('click',()=>{const b=$('sv');
+  if(!svTimer){b.textContent='Conferma';b.classList.add('warnb');svTimer=setTimeout(()=>{svTimer=null;b.textContent='Svuota';b.classList.remove('warnb');},3000);return;}
+  clearTimeout(svTimer);svTimer=null;b.textContent='Svuota';b.classList.remove('warnb');PT[cur]=nuova();scriviDOM();render();});
+$('nome').addEventListener('input',render);
+$('segMain').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const st=PT[cur];st.punt=b.dataset.s;$('segMain').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));opzMarg($('marg'),st.punt,'Vantaggio: ');render();}));
+$('marg').addEventListener('change',()=>{PT[cur].marg=$('marg').value;render();});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('t').value=b.dataset.t;render();});
+$('pros').addEventListener('click',()=>{const st=PT[cur];if(st.vis<RIGHE.length)st.vis++;aggiornaVis();render();});
+$('righe').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
+  const sg=b.parentElement,m=+sg.dataset.r,x=PT[cur].r[m];x.s=b.dataset.s;
+  sg.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));
+  const sel=$('rm'+m);opzMarg(sel,x.s,'');sel.style.visibility=x.s==='X'?'hidden':'visible';render();});
+$('righe').addEventListener('input',render);
+$('righe').addEventListener('change',render);
+$('lq').addEventListener('input',render);
 $('t').addEventListener('input',render);
-$('q').addEventListener('input',()=>{LS.set('b1_q',$('q').value);render();});
+$('q').addEventListener('input',render);
 $('mm').addEventListener('click',()=>{$('t').value=Math.max(0,+$('t').value-1);render();});
 $('mp').addEventListener('click',()=>{$('t').value=Math.min(90,+$('t').value+1);render();});
 $('file').addEventListener('change',e=>{
@@ -281,14 +547,18 @@ $('file').addEventListener('change',e=>{
     carica(txt,f.name,quando);e.target.value='';};
   rd.readAsArrayBuffer(f);
 });
+window.addEventListener('pagehide',()=>{leggiDOM();salva();});
 
 (function(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
   x.fillStyle='#1a6bd1';x.fillRect(0,0,180,180);x.fillStyle='#fff';x.font='bold 84px -apple-system,Helvetica,Arial';
   x.textAlign='center';x.textBaseline='middle';x.fillText('B1',90,96);$('icon').href=c.toDataURL('image/png');}catch(e){}})();
 
-$('q').value=LS.get('b1_q')||'';
+// ---------- avvio ----------
+if(!caricaStato()){const vq=LS.get('b1_q');if(vq)PT[0].q=vq;}
+opzMarg($('marg'),'X','Vantaggio: ');RIGHE.forEach(m=>{if(m)opzMarg($('rm'+m),'X','');});
+scriviDOM();
 const salvato=LS.get('b1_csv');
-if(salvato)carica(salvato,LS.get('b1_nome')||'CSV',LS.get('b1_data')||'');else render();
+if(salvato)carica(salvato,LS.get('b1_nome')||'CSV',LS.get('b1_data')||'');else{renderBT();render();}
 </script>
 </body>
 </html>
